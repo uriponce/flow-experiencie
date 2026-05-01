@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel admin · Flow Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand" aria-label="flow.experience">
+        <span class="wordmark">
+          <span class="wm-flow">flow<span class="wm-dot">.</span></span>
+          <span class="wm-experience">experience</span>
+        </span>
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name" id="brandName">Flow Experience</span>
+      </a>
+      <a class="link-admin" href="index.html">← Volver al sitio</a>
+    </div>
+  </header>
+
+  <main class="container admin-shell">
+
+    <!-- Login -->
+    <section class="card card-pad" id="seccionLogin" style="max-width:440px; margin: 60px auto;">
+      <h2 style="font-family:var(--font-display); font-weight:400; margin:0 0 8px; font-size:1.7rem; letter-spacing:-0.01em;">Centro de gestión</h2>
+      <p class="subtle" style="margin:0 0 22px;">Iniciá sesión para ver y administrar las reservas.</p>
+      <form id="formLogin">
+        <label class="field" style="margin-bottom:14px;">
+          <span class="field-label">Usuario</span>
+          <input type="text" name="usuario" autocomplete="username" required />
+        </label>
+        <label class="field" style="margin-bottom:18px;">
+          <span class="field-label">Contraseña</span>
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+      </form>
+      <p class="hint" style="margin-top:14px;">Por defecto: <code>admin / admin123</code></p>
+    </section>
+
+    <!-- Panel -->
+    <section id="seccionPanel" hidden>
+      <div class="admin-head">
+        <div>
+          <h1>Centro de gestión</h1>
+          <p class="subtle">Reservas, estados y clientes en un solo lugar.</p>
+        </div>
+      </div>
+
+      <!-- Resumen -->
+      <div class="summary-grid" id="summaryGrid"></div>
+
+      <!-- Toolbar de filtros -->
+      <div class="toolbar">
+        <label class="field">
+          <span class="field-label">Fecha</span>
+          <input type="date" id="filtroFecha" />
+        </label>
+        <label class="field">
+          <span class="field-label">Estado</span>
+          <select id="filtroEstado">
+            <option value="">Todos</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="confirmado">Confirmadas</option>
+            <option value="completado">Completadas</option>
+            <option value="cancelado">Canceladas</option>
+            <option value="no_asistio">No asistió</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Servicio</span>
+          <select id="filtroServicio"><option value="">Todos</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Recurso</span>
+          <select id="filtroRecurso"><option value="">Todos</option></select>
+        </label>
+        <label class="field">
+          <span class="field-label">Buscar</span>
+          <input type="search" id="filtroBuscar" placeholder="Nombre, email, teléfono o código…" />
+        </label>
+        <div class="toolbar-actions">
+          <button id="btnLimpiar" class="btn btn-ghost btn-sm">Limpiar</button>
+          <button id="btnRefrescar" class="btn btn-ghost btn-sm">↻ Actualizar</button>
+          <button id="btnLogout" class="btn btn-ghost btn-sm">Salir</button>
+        </div>
+      </div>
+
+      <!-- Tabla -->
+      <div class="tabla-wrap">
+        <table class="tabla" id="tablaTurnos">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Cliente</th>
+              <th>Experiencia</th>
+              <th>Espacio</th>
+              <th>Estado</th>
+              <th>Código</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="vacioTabla" hidden style="padding: 28px;">No hay reservas para los filtros seleccionados.</p>
+      </div>
+    </section>
+
+    <!-- Modal detalle -->
+    <div id="modalDetalle" class="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true">
+        <h3 id="modalTitulo">Detalle de reserva</h3>
+        <p class="subtle" id="modalSub"></p>
+        <div class="modal-list" id="modalLista"></div>
+        <div class="history-mini" id="modalHistorial"></div>
+        <div class="modal-actions" id="modalAcciones"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <footer class="site-footer-dark">
+    <div class="container">
+      <h2 class="footer-headline" style="font-size: clamp(1.6rem, 4vw, 2.6rem); margin-bottom: 32px;">
+        Panel admin · <em>Flow Experience</em>
+      </h2>
+      <div class="footer-meta-grid">
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Sistema</span>
+          <span class="footer-meta-value">Flow Experience v1.0</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Módulo</span>
+          <span class="footer-meta-value">Centro de gestión</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Contacto</span>
+          <span class="footer-meta-value">brand@flowexperience.app</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Estado</span>
+          <span class="footer-meta-value">Operativo</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

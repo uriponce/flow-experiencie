@@ -1,0 +1,47 @@
+[
+  {
+    "id": "salon-principal",
+    "nombre": "Salón principal",
+    "tipo": "espacio",
+    "descripcion": "Ambiente principal con decoración cálida, ideal para reservas generales.",
+    "servicios_asociados": ["exp-merienda", "mesa-dos", "cumpleanos"],
+    "emoji": "🏛️",
+    "activo": true
+  },
+  {
+    "id": "terraza",
+    "nombre": "Terraza al jardín",
+    "tipo": "espacio",
+    "descripcion": "Espacio al aire libre con plantas, perfecto para meriendas y citas.",
+    "servicios_asociados": ["exp-merienda", "mesa-dos"],
+    "emoji": "🌿",
+    "activo": true
+  },
+  {
+    "id": "sala-eventos",
+    "nombre": "Sala de eventos",
+    "tipo": "espacio",
+    "descripcion": "Espacio reservable para eventos privados y celebraciones grandes.",
+    "servicios_asociados": ["cumpleanos", "evento-privado"],
+    "emoji": "🥂",
+    "activo": true
+  },
+  {
+    "id": "rincon-creativo",
+    "nombre": "Rincón creativo",
+    "tipo": "sector",
+    "descripcion": "Sector temático equipado para talleres y experiencias hands-on.",
+    "servicios_asociados": ["taller"],
+    "emoji": "🎨",
+    "activo": true
+  },
+  {
+    "id": "anfitrion-clara",
+    "nombre": "Clara",
+    "tipo": "anfitrion",
+    "descripcion": "Anfitriona experta en repostería y atención personalizada.",
+    "servicios_asociados": ["exp-merienda", "taller"],
+    "emoji": "👩‍🍳",
+    "activo": true
+  }
+]

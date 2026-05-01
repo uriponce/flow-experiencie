@@ -1,0 +1,68 @@
+[
+  {
+    "id": "exp-merienda",
+    "nombre": "Merienda temática",
+    "descripcion": "Una experiencia especial para compartir algo dulce en un ambiente único.",
+    "duracion": 90,
+    "precio": 12000,
+    "capacidad": 4,
+    "requiereRecurso": true,
+    "emoji": "🍰",
+    "activo": true
+  },
+  {
+    "id": "mesa-dos",
+    "nombre": "Mesa para dos",
+    "descripcion": "Reservá tu mesa íntima con vista al jardín. Ideal para una cita o un momento especial.",
+    "duracion": 60,
+    "precio": 8000,
+    "capacidad": 2,
+    "requiereRecurso": true,
+    "emoji": "💛",
+    "activo": true
+  },
+  {
+    "id": "cumpleanos",
+    "nombre": "Cumpleaños",
+    "descripcion": "Celebrá tu día con una experiencia diseñada a medida, decoración temática incluida.",
+    "duracion": 180,
+    "precio": 35000,
+    "capacidad": 12,
+    "requiereRecurso": true,
+    "emoji": "🎉",
+    "activo": true
+  },
+  {
+    "id": "evento-privado",
+    "nombre": "Evento privado",
+    "descripcion": "Reservá el espacio completo para tu evento. Cotizamos a tu medida.",
+    "duracion": 240,
+    "precio": null,
+    "capacidad": 30,
+    "requiereRecurso": true,
+    "emoji": "✨",
+    "activo": true
+  },
+  {
+    "id": "taller",
+    "nombre": "Taller / Masterclass",
+    "descripcion": "Sumate a nuestras experiencias creativas: repostería, mixología y más.",
+    "duracion": 120,
+    "precio": 15000,
+    "capacidad": 10,
+    "requiereRecurso": true,
+    "emoji": "🎨",
+    "activo": true
+  },
+  {
+    "id": "gift-card",
+    "nombre": "Gift Card Experience",
+    "descripcion": "Regalá una experiencia. Sin fecha fija: la persona elige cuándo vivirla.",
+    "duracion": 30,
+    "precio": 10000,
+    "capacidad": 1,
+    "requiereRecurso": false,
+    "emoji": "🎁",
+    "activo": true
+  }
+]

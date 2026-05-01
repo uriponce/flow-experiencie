@@ -1,0 +1,41 @@
+{
+  "negocio": {
+    "nombre": "Flow Experience",
+    "subtitulo": "Reservas para experiencias memorables",
+    "descripcion": "Elegí tu experiencia, reservá tu horario y confirmá tu visita en pocos pasos.",
+    "zonaHoraria": "America/Argentina/Buenos_Aires",
+    "moneda": "ARS",
+    "whatsapp": "+54 9 11 0000-0000"
+  },
+  "branding": {
+    "colorPrimario": "#c97b50",
+    "colorSecundario": "#f5e6d3",
+    "colorAcento": "#3a5a40",
+    "tagline": "Donde cada visita se siente como una experiencia"
+  },
+  "horarios": {
+    "horaInicio": "09:00",
+    "horaFin": "18:00",
+    "duracionTurnoMin": 30,
+    "diasLaborales": [1, 2, 3, 4, 5, 6]
+  },
+  "mensajes": {
+    "bienvenida_titulo": "Reservá tu próxima experiencia",
+    "bienvenida_subtitulo": "Elegí el servicio, seleccioná tu horario y confirmá tu visita en pocos pasos.",
+    "bienvenida_cta": "Comenzar reserva",
+    "paso_servicio": "Elegí qué querés vivir",
+    "paso_recurso": "Elegí dónde te gustaría disfrutarlo",
+    "paso_fecha": "Elegí cuándo querés venir",
+    "paso_hora": "Elegí tu horario",
+    "paso_datos": "Contanos quién sos",
+    "confirmacion_titulo": "Tu experiencia ya está reservada ✨",
+    "confirmacion_whatsapp": "Te enviamos la confirmación por WhatsApp. Recordá responder SI para confirmar o NO para cancelar."
+  },
+  "admin": {
+    "usuario": "admin",
+    "password": "admin123"
+  },
+  "webhook": {
+    "urlExterna": "https://hook.us2.make.com/nysh6vv5rzogl49gcytv64p3a6qhw7x1"
+  }
+}

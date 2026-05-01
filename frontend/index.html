@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow Experience · Reservá tu próxima experiencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ================== TOPBAR ================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="brand" aria-label="flow.experience">
+        <span class="wordmark">
+          <span class="wm-flow">flow<span class="wm-dot">.</span></span>
+          <span class="wm-experience">experience</span>
+        </span>
+        <!-- Fallback legacy: cliente.js sigue escribiendo aquí el nombre del negocio -->
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name" id="brandName">Flow Experience</span>
+      </a>
+      <a class="link-admin" href="admin.html">Acceso admin</a>
+    </div>
+  </header>
+
+  <main class="container main-flow">
+
+    <!-- ================== STEPS NAV ================== -->
+    <nav class="steps" id="stepsNav" aria-label="Progreso de la reserva" hidden>
+      <ol>
+        <li data-step="2"><span>1</span> Experiencia</li>
+        <li data-step="3"><span>2</span> Espacio</li>
+        <li data-step="4"><span>3</span> Fecha</li>
+        <li data-step="5"><span>4</span> Horario</li>
+        <li data-step="6"><span>5</span> Tus datos</li>
+      </ol>
+    </nav>
+
+    <!-- ================== PASO 1 · BIENVENIDA ================== -->
+    <section class="screen welcome" id="screen-1" data-step="1">
+      <!-- Decoración compositiva: 2 elementos · arc + blob -->
+      <div class="welcome-art" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="deco-blob"></div>
+        <svg class="deco-arc" viewBox="0 0 240 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 122 Q 120 -16 224 122" stroke="#c25a3d" stroke-width="14" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="welcome-meta">
+        <span>Boutique visual</span>
+        <span class="dot"></span>
+        <span>Reservas</span>
+        <span class="dot"></span>
+        <span>2026</span>
+      </p>
+
+      <h1 id="welcomeTitle">Reservá tu próxima experiencia</h1>
+      <p class="welcome-tagline" id="welcomeTagline">Donde cada visita se siente como una experiencia.</p>
+      <p class="lead" id="welcomeSubtitle">Elegí el servicio, seleccioná tu horario y confirmá tu visita en pocos pasos.</p>
+
+      <div class="welcome-cta-row">
+        <button class="btn btn-primary btn-lg" id="btnStart">Comenzar reserva</button>
+        <span class="welcome-cta-hint">Sin costo de reserva · respuesta por WhatsApp</span>
+      </div>
+
+      <!-- Strip editorial inferior (decoración con propósito · 4 valores de marca) -->
+      <div class="welcome-credits" aria-hidden="true">
+        <div class="item">
+          <span class="item-label">Tono</span>
+          <span class="item-value">Cálido, cercano</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Formas</span>
+          <span class="item-value">Redondo, blando</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Voz</span>
+          <span class="item-value">Tú, confidente</span>
+        </div>
+        <div class="item">
+          <span class="item-label">Año</span>
+          <span class="item-value">2026</span>
+        </div>
+      </div>
+
+      <!-- Sección de estados (referencia obligatoria · -navegacion) -->
+      <section class="estados-strip" aria-label="Cómo se siente reservar acá">
+        <p class="estados-strip-title">Estados</p>
+        <div class="estados-grid">
+          <article class="estado-card estado-card--empty">
+            <div class="estado-emoji" aria-hidden="true">
+              <svg width="56" height="32" viewBox="0 0 56 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 28 Q 28 -4 52 28" stroke="#c25a3d" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Aún sin reservas</h3>
+            <p>Empezá por elegir una experiencia que tenga ganas de pasar.</p>
+            <button class="btn btn-primary btn-sm" type="button" data-go-to="2">Explorar</button>
+          </article>
+
+          <article class="estado-card estado-card--cocinando">
+            <div class="estado-emoji" aria-hidden="true">
+              <span class="estado-dots">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <h3>Cocinando…</h3>
+            <p>Buscamos los horarios disponibles según el espacio elegido.</p>
+          </article>
+
+          <article class="estado-card estado-card--reservado">
+            <div class="estado-check" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 10.5 L8.5 15 L16 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>¡Reservado!</h3>
+            <p>Te enviamos los detalles por WhatsApp y email.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================== PASO 2 · SERVICIOS ================== -->
+    <section class="screen" id="screen-2" data-step="2" hidden>
+      <header class="screen-head">
+        <h2 id="titleServicio">Elegí qué querés vivir</h2>
+        <p class="subtle">Cada experiencia está pensada para vivirse con calma.</p>
+      </header>
+      <div id="serviciosGrid" class="cards-grid"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back-to="1">← Volver</button>
+      </div>
+    </section>
+
+    <!-- ================== PASO 3 · RECURSOS ================== -->
+    <section class="screen" id="screen-3" data-step="3" hidden>
+      <header class="screen-head">
+        <h2 id="titleRecurso">Elegí dónde te gustaría disfrutarlo</h2>
+        <p class="subtle" id="recursoHint">Estos espacios están disponibles para tu experiencia.</p>
+      </header>
+      <div id="recursosGrid" class="cards-grid"></div>
+      <p class="empty" id="recursosVacio" hidden>No hay espacios configurados para esta experiencia.</p>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back-to="2">← Volver</button>
+      </div>
+    </section>
+
+    <!-- ================== PASO 4 · FECHA ================== -->
+    <section class="screen" id="screen-4" data-step="4" hidden>
+      <header class="screen-head">
+        <h2>Elegí cuándo querés venir</h2>
+        <p class="subtle">Reservá con anticipación para asegurar tu lugar.</p>
+      </header>
+      <div class="card card-pad">
+        <label class="field">
+          <span class="field-label">Fecha de tu visita</span>
+          <input type="date" id="inputFecha" />
+        </label>
+        <p class="hint" id="hintFecha"></p>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back-to="3">← Volver</button>
+        <button class="btn btn-primary" id="btnFechaContinuar" disabled>Continuar →</button>
+      </div>
+    </section>
+
+    <!-- ================== PASO 5 · HORARIO ================== -->
+    <section class="screen" id="screen-5" data-step="5" hidden>
+      <header class="screen-head">
+        <h2 id="titleHorario">Elegí tu horario</h2>
+        <p class="subtle" id="horarioFechaSel"></p>
+      </header>
+      <div class="card card-pad">
+        <div id="slotsLoader" class="loader" hidden>
+          <span class="loader-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Cocinando los horarios disponibles…</span>
+        </div>
+        <div id="slotsGrid" class="slots-grid"></div>
+        <p class="empty" id="slotsVacio" hidden>No hay horarios disponibles para este día. Probá otra fecha.</p>
+      </div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back-to="4">← Volver</button>
+      </div>
+    </section>
+
+    <!-- ================== PASO 6 · DATOS ================== -->
+    <section class="screen" id="screen-6" data-step="6" hidden>
+      <header class="screen-head">
+        <h2>Contanos quién sos</h2>
+        <p class="subtle">Necesitamos algunos datos para confirmarte la reserva.</p>
+      </header>
+
+      <aside class="resumen-card" id="resumenCard"></aside>
+
+      <form id="formReserva" class="card card-pad" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Nombre completo *</span>
+            <input type="text" name="nombre" required minlength="2" autocomplete="name" />
+          </label>
+          <label class="field">
+            <span class="field-label">Email *</span>
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label class="field">
+            <span class="field-label">Teléfono *</span>
+            <input type="tel" name="telefono" required autocomplete="tel" placeholder="11 1234-5678" />
+          </label>
+          <label class="field">
+            <span class="field-label">¿Cuántas personas?</span>
+            <input type="number" name="personas" min="1" max="30" placeholder="Ej: 2" />
+          </label>
+          <label class="field field-full">
+            <span class="field-label">¿Es una ocasión especial?</span>
+            <input type="text" name="ocasion" maxlength="120" placeholder="Cumpleaños, aniversario, primera vez…" />
+          </label>
+          <label class="field field-full">
+            <span class="field-label">Notas para el equipo</span>
+            <textarea name="notas" rows="2" maxlength="300" placeholder="Alergias, preferencias, cualquier detalle que quieras contarnos."></textarea>
+          </label>
+        </div>
+        <div class="step-actions step-actions-end">
+          <button type="button" class="btn btn-ghost" data-back-to="5">← Volver</button>
+          <button type="submit" class="btn btn-primary" id="btnConfirmar">Confirmar reserva</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================== PASO 7 · CONFIRMACIÓN ================== -->
+    <section class="screen success" id="screen-7" data-step="7" hidden>
+      <div class="success-icon" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 10.5 L8.5 15 L16 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="successTitle">Tu experiencia ya está reservada</h2>
+      <p class="lead" id="successLead"></p>
+      <div class="card card-pad ticket" id="ticketCard"></div>
+      <p class="whatsapp-note" id="whatsappNote">Te enviamos la confirmación por WhatsApp. Recordá responder <strong>SI</strong> para confirmar o <strong>NO</strong> para cancelar.</p>
+      <button class="btn btn-primary" id="btnNueva">Hacer otra reserva</button>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <!-- ================== FOOTER · cierre dark (referencia -final) ================== -->
+  <footer class="site-footer-dark">
+    <div class="footer-ring" aria-hidden="true"></div>
+    <div class="container">
+      <h2 class="footer-headline">
+        Hecho con <em>cariño</em> y café tibio.
+      </h2>
+      <div class="footer-meta-grid">
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Sistema</span>
+          <span class="footer-meta-value"><span id="footerName">Flow Experience</span> v1.0</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Producto</span>
+          <span class="footer-meta-value">Reservas boutique</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Voz</span>
+          <span class="footer-meta-value">Tú, confidente</span>
+        </div>
+        <div class="footer-meta-item">
+          <span class="footer-meta-label">Contacto</span>
+          <span class="footer-meta-value">brand@flowexperience.app</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/cliente.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "flow-experience-backend",
+  "version": "2.0.0",
+  "description": "Flow Experience · Reservas para experiencias memorables",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
