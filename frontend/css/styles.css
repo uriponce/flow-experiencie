@@ -89,9 +89,13 @@ body {
 ::selection { background: var(--terracotta); color: #fff; }
 
 .container {
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
+}
+/* En desktop ancho usamos un poco más de aire horizontal sin estirar texto. */
+@media (min-width: 1280px) {
+  .container { padding: 0 40px; }
 }
 
 /* ============================================================
@@ -271,6 +275,38 @@ body {
   margin: 0 0 6px;
   color: var(--cocoa);
   line-height: 1.05;
+}
+/* Pill "Paso opcional" del paso anfitrión */
+.screen-pill {
+  display: inline-block;
+  background: var(--cream-soft);
+  color: var(--cocoa);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+/* En desktop, los pasos con formularios o un solo input no se ven bien estirados. */
+@media (min-width: 1024px) {
+  #screen-4 .card,
+  #screen-5 .card,
+  #screen-6 .card,
+  #screen-6 .resumen-card {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #screen-4 .step-actions,
+  #screen-5 .step-actions,
+  #screen-6 .step-actions {
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 .subtle {
   color: var(--text-soft);
@@ -521,7 +557,11 @@ body {
 .cards-grid {
   display: grid;
   gap: 18px;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+/* Tablet: dos columnas estables. */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* ============================================================

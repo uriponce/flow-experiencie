@@ -139,7 +139,7 @@
       </div>
     </section>
 
-    <!-- ================== PASO 3 · RECURSOS ================== -->
+    <!-- ================== PASO 3 · ESPACIOS ================== -->
     <section class="screen" id="screen-3" data-step="3" hidden>
       <header class="screen-head">
         <h2 id="titleRecurso">Elegí dónde te gustaría disfrutarlo</h2>
@@ -149,6 +149,20 @@
       <p class="empty" id="recursosVacio" hidden>No hay espacios configurados para esta experiencia.</p>
       <div class="step-actions">
         <button class="btn btn-ghost" data-back-to="2">← Volver</button>
+      </div>
+    </section>
+
+    <!-- ================== PASO 3b · ANFITRIÓN (opcional) ================== -->
+    <section class="screen" id="screen-3b" data-step="3b" hidden>
+      <header class="screen-head">
+        <span class="screen-pill">Paso opcional</span>
+        <h2 id="titleAnfitrion">¿Querés sumar una anfitriona?</h2>
+        <p class="subtle">Una persona del equipo puede acompañar la experiencia y personalizarla.</p>
+      </header>
+      <div id="anfitrionesGrid" class="cards-grid"></div>
+      <div class="step-actions">
+        <button class="btn btn-ghost" data-back-to="3">← Volver</button>
+        <button class="btn btn-tonal" id="btnSkipAnfitrion">Continuar sin anfitrión →</button>
       </div>
     </section>
 
@@ -217,9 +231,9 @@
             <span class="field-label">¿Cuántas personas?</span>
             <input type="number" name="personas" min="1" max="30" placeholder="Ej: 2" />
           </label>
-          <label class="field field-full">
-            <span class="field-label">¿Es una ocasión especial?</span>
-            <input type="text" name="ocasion" maxlength="120" placeholder="Cumpleaños, aniversario, primera vez…" />
+          <label class="field field-full" id="ocasionField">
+            <span class="field-label" id="ocasionLabel">¿Es una ocasión especial?</span>
+            <input type="text" name="ocasion" id="ocasionInput" maxlength="120" placeholder="Cumpleaños, aniversario, primera vez…" />
           </label>
           <label class="field field-full">
             <span class="field-label">Notas para el equipo</span>

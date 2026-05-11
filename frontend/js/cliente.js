@@ -12,11 +12,47 @@ const state = {
   config: null,
   servicios: [],
   recursos: [],
+  espacios: [],
+  anfitriones: [],
   servicio: null,
   recurso: null,
+  anfitrion: null,
   fecha: null,
   hora: null,
   reserva: null,
+};
+
+// Copy contextual del campo "ocasion" según el servicio elegido.
+// Se aplica al entrar al paso 6. NO renombra el campo `ocasion`.
+const OCASION_COPY = {
+  cumpleanos: {
+    label: '¿Querés contarnos algo para personalizar tu cumpleaños?',
+    placeholder: 'Nombre del cumpleañero/a, edad, preferencias, temática, alergias…',
+  },
+  'mesa-dos': {
+    label: '¿Es una ocasión especial?',
+    placeholder: 'Aniversario, primera cita, sorpresa…',
+  },
+  taller: {
+    label: '¿Hay algo que debamos saber antes del taller?',
+    placeholder: 'Nivel de experiencia, preferencias, consultas…',
+  },
+  'evento-privado': {
+    label: '¿Cómo imaginás tu evento?',
+    placeholder: 'Tipo de evento, cantidad estimada, preferencias…',
+  },
+  'exp-merienda': {
+    label: '¿Algo que quieras pedirnos para tu merienda?',
+    placeholder: 'Alergias, preferencias dulces/saladas, motivo del encuentro…',
+  },
+  'gift-card': {
+    label: '¿Querés dejar un mensaje para quien la reciba?',
+    placeholder: 'Dedicatoria, ocasión del regalo, indicaciones…',
+  },
+};
+const OCASION_DEFAULT = {
+  label: '¿Es una ocasión especial?',
+  placeholder: 'Cumpleaños, aniversario, primera vez…',
 };
 
 // ---------- API helpers ----------
@@ -68,17 +104,21 @@ function formatPrecio(num) {
 }
 
 // ---------- Navegación entre pasos ----------
+// `n` puede ser un número entero (1..7) o "3b" para el paso opcional de anfitrión.
 function goStep(n) {
   state.step = n;
+  const target = String(n);
   $$('.screen').forEach((sec) => {
-    sec.hidden = parseInt(sec.dataset.step, 10) !== n;
+    sec.hidden = sec.dataset.step !== target;
   });
   const nav = $('#stepsNav');
   nav.hidden = n === 1 || n === 7;
+  // Para sub-pasos (ej. "3b") el stepper sigue indicando el paso entero más cercano.
+  const navStep = (typeof n === 'number') ? n : parseInt(target, 10);
   nav.querySelectorAll('li').forEach((li) => {
     const step = parseInt(li.dataset.step, 10);
-    li.classList.toggle('active', step === n);
-    li.classList.toggle('done', step < n);
+    li.classList.toggle('active', step === navStep);
+    li.classList.toggle('done', step < navStep);
   });
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -161,6 +201,9 @@ function renderServicios() {
 async function seleccionarServicio(servicio) {
   state.servicio = servicio;
   state.recurso = null;
+  state.anfitrion = null;
+  state.espacios = [];
+  state.anfitriones = [];
   state.fecha = null;
   state.hora = null;
 
@@ -175,7 +218,9 @@ async function seleccionarServicio(servicio) {
   await cargarRecursos(servicio.id);
 }
 
-// ---------- Render: Recursos ----------
+// ---------- Render: Espacios físicos ----------
+// Sólo muestra recursos con tipo "espacio" o "sector".
+// Los recursos con tipo "anfitrion" se renderizan después, en un paso aparte y opcional.
 async function cargarRecursos(servicioId) {
   const grid = $('#recursosGrid');
   const vacio = $('#recursosVacio');
@@ -185,11 +230,14 @@ async function cargarRecursos(servicioId) {
   try {
     const data = await api.get(`/api/recursos?servicioId=${encodeURIComponent(servicioId)}`);
     state.recursos = data.recursos || [];
-    if (state.recursos.length === 0) {
+    state.espacios = state.recursos.filter((r) => r.tipo === 'espacio' || r.tipo === 'sector');
+    state.anfitriones = state.recursos.filter((r) => r.tipo === 'anfitrion');
+
+    if (state.espacios.length === 0) {
       vacio.hidden = false;
       return;
     }
-    state.recursos.forEach((r) => {
+    state.espacios.forEach((r) => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'experience-card';
@@ -217,6 +265,51 @@ async function cargarRecursos(servicioId) {
 
 function seleccionarRecurso(recurso) {
   state.recurso = recurso;
+  // Si hay anfitriones para esta experiencia, paramos en el paso opcional.
+  if (state.anfitriones && state.anfitriones.length > 0) {
+    renderAnfitriones();
+    goStep('3b');
+    return;
+  }
+  goStep(4);
+  initFechaPicker();
+}
+
+// ---------- Render: Anfitriones (paso opcional) ----------
+function renderAnfitriones() {
+  const grid = $('#anfitrionesGrid');
+  grid.innerHTML = '';
+  state.anfitriones.forEach((a) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'experience-card';
+    card.innerHTML = `
+      <div class="experience-body">
+        <div class="experience-emoji">${escapeHTML(a.emoji || '👤')}</div>
+        <h3>${escapeHTML(a.nombre)}</h3>
+        <p>${escapeHTML(a.descripcion || '')}</p>
+        <div class="experience-meta">
+          <span class="meta-chip">Anfitrión/a</span>
+        </div>
+      </div>
+      <div class="experience-cta">
+        <span class="welcome-cta-hint">Acompaña tu experiencia</span>
+        <span class="experience-cta-pill">Sumar →</span>
+      </div>
+    `;
+    card.addEventListener('click', () => seleccionarAnfitrion(a));
+    grid.appendChild(card);
+  });
+}
+
+function seleccionarAnfitrion(anfitrion) {
+  state.anfitrion = anfitrion;
+  goStep(4);
+  initFechaPicker();
+}
+
+function continuarSinAnfitrion() {
+  state.anfitrion = null;
   goStep(4);
   initFechaPicker();
 }
@@ -229,6 +322,19 @@ function initFechaPicker() {
   if (!input.value) input.value = hoyISO;
   state.fecha = input.value;
   $('#btnFechaContinuar').disabled = !input.value;
+
+  // Ajustar "Volver" para que regrese al paso anterior real:
+  // 3b si hay anfitriones, 3 si solo hubo espacio, 1 si la experiencia no requiere recurso.
+  const backBtn = $('#screen-4 [data-back-to]');
+  if (backBtn) {
+    if (!state.servicio?.requiereRecurso) {
+      backBtn.dataset.backTo = '2';
+    } else if (state.anfitriones && state.anfitriones.length > 0) {
+      backBtn.dataset.backTo = '3b';
+    } else {
+      backBtn.dataset.backTo = '3';
+    }
+  }
 }
 
 $('#inputFecha').addEventListener('change', (e) => {
@@ -287,7 +393,19 @@ async function cargarHorarios() {
 function seleccionarHora(hora) {
   state.hora = hora;
   goStep(6);
+  aplicarCopyOcasion();
   renderResumen();
+}
+
+// Aplica label/placeholder contextual al campo `ocasion` según el servicio elegido.
+// No renombra el campo: el submit sigue mandando `ocasion` exactamente como antes.
+function aplicarCopyOcasion() {
+  const id = state.servicio?.id;
+  const copy = (id && OCASION_COPY[id]) || OCASION_DEFAULT;
+  const label = $('#ocasionLabel');
+  const input = $('#ocasionInput');
+  if (label) label.textContent = copy.label;
+  if (input) input.placeholder = copy.placeholder;
 }
 
 // ---------- Render: Resumen + Datos ----------
@@ -303,6 +421,11 @@ function renderResumen() {
       <span class="resumen-label">Espacio</span>
       <span class="resumen-value">${escapeHTML(state.recurso.emoji || '🏛️')} ${escapeHTML(state.recurso.nombre)}</span>
     </div>` : ''}
+    ${state.anfitrion ? `
+    <div class="resumen-row">
+      <span class="resumen-label">Anfitrión/a</span>
+      <span class="resumen-value">${escapeHTML(state.anfitrion.emoji || '👤')} ${escapeHTML(state.anfitrion.nombre)}</span>
+    </div>` : ''}
     <div class="resumen-row">
       <span class="resumen-label">Cuándo</span>
       <span class="resumen-value">${escapeHTML(formatFechaLarga(state.fecha))} · ${escapeHTML(state.hora)}</span>
@@ -314,11 +437,22 @@ function renderResumen() {
 $('#formReserva').addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(e.target);
+
+  // Si el cliente sumó una anfitriona, la prependeamos a `notas` para que
+  // viaje al webhook sin tocar el contrato del backend (recurso_id/recurso_nombre
+  // siguen siendo los del ESPACIO físico).
+  const notasUsuario = (fd.get('notas') || '').toString().trim();
+  let notasFinal = notasUsuario;
+  if (state.anfitrion) {
+    const prefijo = `Anfitrión/a: ${state.anfitrion.nombre}`;
+    notasFinal = notasUsuario ? `${prefijo} · ${notasUsuario}` : prefijo;
+  }
+
   const payload = {
     nombre: fd.get('nombre'),
     email: fd.get('email'),
     telefono: fd.get('telefono'),
-    notas: fd.get('notas') || '',
+    notas: notasFinal,
     personas: fd.get('personas') ? parseInt(fd.get('personas'), 10) : null,
     ocasion: fd.get('ocasion') || null,
     fecha: state.fecha,
@@ -355,6 +489,7 @@ function mostrarConfirmacion(turno) {
   $('#ticketCard').innerHTML = `
     <div class="ticket-row"><span>Experiencia</span><strong>${escapeHTML(turno.servicio_nombre || '—')}</strong></div>
     ${turno.recurso_nombre ? `<div class="ticket-row"><span>Espacio</span><strong>${escapeHTML(turno.recurso_nombre)}</strong></div>` : ''}
+    ${state.anfitrion ? `<div class="ticket-row"><span>Anfitrión/a</span><strong>${escapeHTML(state.anfitrion.nombre)}</strong></div>` : ''}
     <div class="ticket-row"><span>Fecha</span><strong>${escapeHTML(formatFechaLarga(turno.fecha))}</strong></div>
     <div class="ticket-row"><span>Horario</span><strong>${escapeHTML(turno.hora)}</strong></div>
     <div class="ticket-row"><span>Estado</span><span class="badge pendiente">Pendiente de confirmación</span></div>
@@ -364,22 +499,39 @@ function mostrarConfirmacion(turno) {
 
 // ---------- Listeners globales ----------
 $('#btnStart').addEventListener('click', () => goStep(2));
+$('#btnSkipAnfitrion').addEventListener('click', continuarSinAnfitrion);
+
+// Resolver pasos: soporta enteros ("1".."7") y sub-pasos como "3b".
+function parseStep(raw) {
+  if (raw == null) return null;
+  if (/^\d+$/.test(raw)) return parseInt(raw, 10);
+  return raw; // ej: "3b"
+}
 
 document.addEventListener('click', (e) => {
   const back = e.target.closest('[data-back-to]');
   if (back) {
-    goStep(parseInt(back.dataset.backTo, 10));
+    const target = parseStep(back.dataset.backTo);
+    // Si volvemos a 3b pero no hay anfitriones (caso defensivo), seguimos a 3.
+    if (target === '3b' && (!state.anfitriones || state.anfitriones.length === 0)) {
+      goStep(3);
+    } else {
+      goStep(target);
+    }
     return;
   }
   const fwd = e.target.closest('[data-go-to]');
   if (fwd) {
-    goStep(parseInt(fwd.dataset.goTo, 10));
+    goStep(parseStep(fwd.dataset.goTo));
   }
 });
 
 $('#btnNueva').addEventListener('click', () => {
   state.servicio = null;
   state.recurso = null;
+  state.anfitrion = null;
+  state.espacios = [];
+  state.anfitriones = [];
   state.fecha = null;
   state.hora = null;
   state.reserva = null;
